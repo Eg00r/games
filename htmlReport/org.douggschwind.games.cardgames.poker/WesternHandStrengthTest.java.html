@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WesternHandStrengthTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.cardgames.poker</a> &gt; <span class="el_source">WesternHandStrengthTest.java</span></div><h1>WesternHandStrengthTest.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.cardgames.poker;
+
+import org.douggschwind.games.cardgames.common.FrenchSuitedPlayingCard;
+import org.douggschwind.games.cardgames.common.Player;
+import org.douggschwind.games.cardgames.poker.common.Flush;
+import org.douggschwind.games.cardgames.poker.common.FourOfAKind;
+import org.douggschwind.games.cardgames.poker.common.FullHouse;
+import org.douggschwind.games.cardgames.poker.common.HandStrength;
+import org.douggschwind.games.cardgames.poker.common.HighCard;
+import org.douggschwind.games.cardgames.poker.common.Pair;
+import org.douggschwind.games.cardgames.poker.common.RoyalFlush;
+import org.douggschwind.games.cardgames.poker.common.Straight;
+import org.douggschwind.games.cardgames.poker.common.StraightFlush;
+import org.douggschwind.games.cardgames.poker.common.ThreeOfAKind;
+import org.douggschwind.games.cardgames.poker.common.TwoPair;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L23">public class WesternHandStrengthTest {</span>
+	
+	private Western underTest;
+	private Player player;
+	
+	@BeforeEach
+	public void initializeWestern() {
+<span class="fc" id="L30">		underTest = new Western();</span>
+<span class="fc" id="L31">		player = new Player();</span>
+<span class="fc" id="L32">		underTest.addPlayer(player);</span>
+<span class="fc" id="L33">	}</span>
+	
+	@Test
+	public void testIsStrongerThan() {
+<span class="fc" id="L37">		RoyalFlush royalFlush = new RoyalFlush();</span>
+<span class="fc" id="L38">		StraightFlush jackHighStraightFlush = new StraightFlush(FrenchSuitedPlayingCard.Kind.Jack);</span>
+<span class="fc" id="L39">		FourOfAKind fourTens = new FourOfAKind(FrenchSuitedPlayingCard.Kind.Ten);</span>
+<span class="fc" id="L40">		FullHouse acesBasedFullHouse = new FullHouse(FrenchSuitedPlayingCard.Kind.Ace);</span>
+<span class="fc" id="L41">		Flush queenHighFlush = new Flush(FrenchSuitedPlayingCard.Kind.Queen);</span>
+<span class="fc" id="L42">		Straight tenHighStraight = new Straight(FrenchSuitedPlayingCard.Kind.Ten);</span>
+<span class="fc" id="L43">		ThreeOfAKind tripleFours = new ThreeOfAKind(FrenchSuitedPlayingCard.Kind.Four);</span>
+<span class="fc" id="L44">		TwoPair acesAndEights = new TwoPair(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Kind.Eight);</span>
+<span class="fc" id="L45">		Pair pairJacks = new Pair(FrenchSuitedPlayingCard.Kind.Jack);</span>
+<span class="fc" id="L46">		HighCard queenHigh = new HighCard(FrenchSuitedPlayingCard.Kind.Queen);</span>
+		
+<span class="fc" id="L48">		assertNull(royalFlush.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L49">		assertTrue(royalFlush.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L50">		assertTrue(royalFlush.isStrongerThan(fourTens));</span>
+<span class="fc" id="L51">		assertTrue(royalFlush.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L52">		assertTrue(royalFlush.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L53">		assertTrue(royalFlush.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L54">		assertTrue(royalFlush.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L55">		assertTrue(royalFlush.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L56">		assertTrue(royalFlush.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L57">		assertTrue(royalFlush.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L59">		assertFalse(jackHighStraightFlush.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L60">		assertNull(jackHighStraightFlush.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L61">		assertTrue(jackHighStraightFlush.isStrongerThan(fourTens));</span>
+<span class="fc" id="L62">		assertTrue(jackHighStraightFlush.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L63">		assertTrue(jackHighStraightFlush.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L64">		assertTrue(jackHighStraightFlush.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L65">		assertTrue(jackHighStraightFlush.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L66">		assertTrue(jackHighStraightFlush.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L67">		assertTrue(jackHighStraightFlush.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L68">		assertTrue(jackHighStraightFlush.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L70">		assertFalse(fourTens.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L71">		assertFalse(fourTens.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L72">		assertNull(fourTens.isStrongerThan(fourTens));</span>
+<span class="fc" id="L73">		assertTrue(fourTens.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L74">		assertTrue(fourTens.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L75">		assertTrue(fourTens.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L76">		assertTrue(fourTens.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L77">		assertTrue(fourTens.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L78">		assertTrue(fourTens.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L79">		assertTrue(fourTens.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L81">		assertFalse(acesBasedFullHouse.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L82">		assertFalse(acesBasedFullHouse.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L83">		assertFalse(acesBasedFullHouse.isStrongerThan(fourTens));</span>
+<span class="fc" id="L84">		assertNull(acesBasedFullHouse.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L85">		assertTrue(acesBasedFullHouse.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L86">		assertTrue(acesBasedFullHouse.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L87">		assertTrue(acesBasedFullHouse.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L88">		assertTrue(acesBasedFullHouse.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L89">		assertTrue(acesBasedFullHouse.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L90">		assertTrue(acesBasedFullHouse.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L92">		assertFalse(queenHighFlush.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L93">		assertFalse(queenHighFlush.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L94">		assertFalse(queenHighFlush.isStrongerThan(fourTens));</span>
+<span class="fc" id="L95">		assertFalse(queenHighFlush.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L96">		assertNull(queenHighFlush.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L97">		assertTrue(queenHighFlush.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L98">		assertTrue(queenHighFlush.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L99">		assertTrue(queenHighFlush.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L100">		assertTrue(queenHighFlush.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L101">		assertTrue(queenHighFlush.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L103">		assertFalse(tenHighStraight.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L104">		assertFalse(tenHighStraight.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L105">		assertFalse(tenHighStraight.isStrongerThan(fourTens));</span>
+<span class="fc" id="L106">		assertFalse(tenHighStraight.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L107">		assertFalse(tenHighStraight.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L108">		assertNull(tenHighStraight.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L109">		assertTrue(tenHighStraight.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L110">		assertTrue(tenHighStraight.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L111">		assertTrue(tenHighStraight.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L112">		assertTrue(tenHighStraight.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L114">		assertFalse(tripleFours.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L115">		assertFalse(tripleFours.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L116">		assertFalse(tripleFours.isStrongerThan(fourTens));</span>
+<span class="fc" id="L117">		assertFalse(tripleFours.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L118">		assertFalse(tripleFours.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L119">		assertFalse(tripleFours.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L120">		assertNull(tripleFours.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L121">		assertTrue(tripleFours.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L122">		assertTrue(tripleFours.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L123">		assertTrue(tripleFours.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L125">		assertFalse(acesAndEights.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L126">		assertFalse(acesAndEights.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L127">		assertFalse(acesAndEights.isStrongerThan(fourTens));</span>
+<span class="fc" id="L128">		assertFalse(acesAndEights.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L129">		assertFalse(acesAndEights.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L130">		assertFalse(acesAndEights.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L131">		assertFalse(acesAndEights.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L132">		assertNull(acesAndEights.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L133">		assertTrue(acesAndEights.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L134">		assertTrue(acesAndEights.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L136">		assertFalse(pairJacks.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L137">		assertFalse(pairJacks.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L138">		assertFalse(pairJacks.isStrongerThan(fourTens));</span>
+<span class="fc" id="L139">		assertFalse(pairJacks.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L140">		assertFalse(pairJacks.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L141">		assertFalse(pairJacks.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L142">		assertFalse(pairJacks.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L143">		assertFalse(pairJacks.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L144">		assertNull(pairJacks.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L145">		assertTrue(pairJacks.isStrongerThan(queenHigh));</span>
+		
+<span class="fc" id="L147">		assertFalse(queenHigh.isStrongerThan(royalFlush));</span>
+<span class="fc" id="L148">		assertFalse(queenHigh.isStrongerThan(jackHighStraightFlush));</span>
+<span class="fc" id="L149">		assertFalse(queenHigh.isStrongerThan(fourTens));</span>
+<span class="fc" id="L150">		assertFalse(queenHigh.isStrongerThan(acesBasedFullHouse));</span>
+<span class="fc" id="L151">		assertFalse(queenHigh.isStrongerThan(queenHighFlush));</span>
+<span class="fc" id="L152">		assertFalse(queenHigh.isStrongerThan(tenHighStraight));</span>
+<span class="fc" id="L153">		assertFalse(queenHigh.isStrongerThan(tripleFours));</span>
+<span class="fc" id="L154">		assertFalse(queenHigh.isStrongerThan(acesAndEights));</span>
+<span class="fc" id="L155">		assertFalse(queenHigh.isStrongerThan(pairJacks));</span>
+<span class="fc" id="L156">		assertNull(queenHigh.isStrongerThan(queenHigh));</span>
+<span class="fc" id="L157">	}</span>
+
+	@Test
+	public void testDetermineHandStrengthRoyalFlush() {
+<span class="fc" id="L161">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L162">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L163">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L164">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L165">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L166">		assertEquals(RoyalFlush.class, underTest.determinePlayerHandStrength(player).getClass());</span>
+<span class="fc" id="L167">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthStraightFlush() {
+<span class="fc" id="L171">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L172">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L173">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L174">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L175">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L176">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L177">		assertEquals(StraightFlush.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L178">		assertEquals(FrenchSuitedPlayingCard.Kind.Ten, ((StraightFlush) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L179">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthAceLowStraightFlush() {
+<span class="fc" id="L183">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L184">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L185">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L186">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L187">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L188">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L189">		assertEquals(StraightFlush.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L190">		assertEquals(FrenchSuitedPlayingCard.Kind.Five, ((StraightFlush) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L191">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthFourOfAKind() {
+<span class="fc" id="L195">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L196">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L197">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L198">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L199">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L200">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L201">		assertEquals(FourOfAKind.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L202">		assertEquals(FrenchSuitedPlayingCard.Kind.Eight, ((FourOfAKind) actualHandStrength).getKind());</span>
+<span class="fc" id="L203">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthFullHouse() {
+<span class="fc" id="L207">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L208">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L209">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L210">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L211">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L212">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L213">		assertEquals(FullHouse.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L214">		assertEquals(FrenchSuitedPlayingCard.Kind.King, ((FullHouse) actualHandStrength).getKind());</span>
+<span class="fc" id="L215">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthFlush() {
+<span class="fc" id="L219">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L220">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L221">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L222">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L223">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L224">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L225">		assertEquals(Flush.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L226">		assertEquals(FrenchSuitedPlayingCard.Kind.Jack, ((Flush) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L227">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthStraight() {
+<span class="fc" id="L231">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L232">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L233">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L234">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L235">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L236">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L237">		assertEquals(Straight.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L238">		assertEquals(FrenchSuitedPlayingCard.Kind.Eight, ((Straight) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L239">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthAceLowStraight() {
+<span class="fc" id="L243">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L244">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L245">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L246">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L247">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L248">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L249">		assertEquals(Straight.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L250">		assertEquals(FrenchSuitedPlayingCard.Kind.Five, ((Straight) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L251">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthThreeOfAKind() {
+<span class="fc" id="L255">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L256">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L257">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L258">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L259">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Four, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L260">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L261">		assertEquals(ThreeOfAKind.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L262">		assertEquals(FrenchSuitedPlayingCard.Kind.Four, ((ThreeOfAKind) actualHandStrength).getKind());</span>
+<span class="fc" id="L263">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthTwoPair() {
+		// Dead man's hand, A's and 8's.
+<span class="fc" id="L268">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L269">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L270">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L271">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L272">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L273">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L274">		assertEquals(TwoPair.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L275">		assertEquals(FrenchSuitedPlayingCard.Kind.Ace, ((TwoPair) actualHandStrength).getHigherValuedKind());</span>
+<span class="fc" id="L276">		assertEquals(FrenchSuitedPlayingCard.Kind.Eight, ((TwoPair) actualHandStrength).getLowerValuedKind());</span>
+<span class="fc" id="L277">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthPair() {
+<span class="fc" id="L281">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L282">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L283">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L284">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L285">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L286">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L287">		assertEquals(Pair.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L288">		assertEquals(FrenchSuitedPlayingCard.Kind.Ten, ((Pair) actualHandStrength).getKind());</span>
+<span class="fc" id="L289">	}</span>
+	
+	@Test
+	public void testDetermineHandStrengthHighCard() {
+<span class="fc" id="L293">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L294">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L295">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L296">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L297">		player.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L298">		HandStrength actualHandStrength = underTest.determinePlayerHandStrength(player);</span>
+<span class="fc" id="L299">		assertEquals(HighCard.class, actualHandStrength.getClass());</span>
+<span class="fc" id="L300">		assertEquals(FrenchSuitedPlayingCard.Kind.Ten, ((HighCard) actualHandStrength).getHighCardKind());</span>
+<span class="fc" id="L301">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

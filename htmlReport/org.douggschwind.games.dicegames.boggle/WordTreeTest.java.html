@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WordTreeTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.dicegames.boggle</a> &gt; <span class="el_source">WordTreeTest.java</span></div><h1>WordTreeTest.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.dicegames.boggle;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Houses an n-ary tree that decomposes our list of valid words into a sequence of nodes for ease
+ * in determining if a sequence of letters is a word or the first letters of one to many valid words.
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L14">public class WordTreeTest {</span>
+    @Test
+    public void comprehensiveTest() {
+        // We will use but a brief subset of valid words for our testing purposes here.
+<span class="fc" id="L18">        Set&lt;String&gt; validWords = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L19">        validWords.add(&quot;apple&quot;);</span>
+<span class="fc" id="L20">        validWords.add(&quot;artist&quot;);</span>
+<span class="fc" id="L21">        validWords.add(&quot;art&quot;);</span>
+<span class="fc" id="L22">        validWords.add(&quot;arts&quot;);</span>
+<span class="fc" id="L23">        validWords.add(&quot;banana&quot;);</span>
+<span class="fc" id="L24">        validWords.add(&quot;ban&quot;);</span>
+<span class="fc" id="L25">        validWords.add(&quot;bane&quot;);</span>
+<span class="fc" id="L26">        validWords.add(&quot;two&quot;);</span>
+<span class="fc" id="L27">        validWords.add(&quot;to&quot;);</span>
+<span class="fc" id="L28">        validWords.add(&quot;too&quot;);</span>
+<span class="fc" id="L29">        validWords.add(&quot;top&quot;);</span>
+<span class="fc" id="L30">        validWords.add(&quot;three&quot;);</span>
+<span class="fc" id="L31">        validWords.add(&quot;thank&quot;);</span>
+<span class="fc" id="L32">        validWords.add(&quot;thanks&quot;);</span>
+<span class="fc" id="L33">        validWords.add(&quot;thee&quot;);</span>
+<span class="fc" id="L34">        validWords.add(&quot;theme&quot;);</span>
+<span class="fc" id="L35">        validWords.add(&quot;them&quot;);</span>
+<span class="fc" id="L36">        validWords.add(&quot;the&quot;);</span>
+<span class="fc" id="L37">        validWords.add(&quot;though&quot;);</span>
+<span class="fc" id="L38">        validWords.add(&quot;those&quot;);</span>
+<span class="fc" id="L39">        validWords.add(&quot;this&quot;);</span>
+<span class="fc" id="L40">        validWords.add(&quot;that&quot;);</span>
+<span class="fc" id="L41">        validWords.add(&quot;thus&quot;);</span>
+<span class="fc" id="L42">        validWords.add(&quot;thought&quot;);</span>
+<span class="fc" id="L43">        validWords.add(&quot;thoughts&quot;);</span>
+<span class="fc" id="L44">        validWords.add(&quot;thorough&quot;);</span>
+<span class="fc" id="L45">        validWords.add(&quot;you&quot;);</span>
+<span class="fc" id="L46">        validWords.add(&quot;zebra&quot;);</span>
+<span class="fc" id="L47">        validWords.add(&quot;zero&quot;);</span>
+<span class="fc" id="L48">        validWords.add(&quot;zoo&quot;);</span>
+
+<span class="fc" id="L50">        final WordTree subject = new WordTree();</span>
+<span class="fc" id="L51">        subject.seed(validWords);</span>
+
+<span class="fc" id="L53">        Set&lt;String&gt; invalidWords = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L54">        invalidWords.add(&quot;appled&quot;);</span>
+<span class="fc" id="L55">        invalidWords.add(&quot;arf&quot;);</span>
+<span class="fc" id="L56">        invalidWords.add(&quot;b&quot;);</span>
+<span class="fc" id="L57">        invalidWords.add(&quot;band&quot;);</span>
+<span class="fc" id="L58">        invalidWords.add(&quot;color&quot;);</span>
+<span class="fc" id="L59">        invalidWords.add(&quot;deck&quot;);</span>
+<span class="fc" id="L60">        invalidWords.add(&quot;easy&quot;);</span>
+<span class="fc" id="L61">        invalidWords.add(&quot;false&quot;);</span>
+<span class="fc" id="L62">        invalidWords.add(&quot;gaff&quot;);</span>
+<span class="fc" id="L63">        invalidWords.add(&quot;house&quot;);</span>
+<span class="fc" id="L64">        invalidWords.add(&quot;idle&quot;);</span>
+<span class="fc" id="L65">        invalidWords.add(&quot;joy&quot;);</span>
+<span class="fc" id="L66">        invalidWords.add(&quot;king&quot;);</span>
+<span class="fc" id="L67">        invalidWords.add(&quot;long&quot;);</span>
+<span class="fc" id="L68">        invalidWords.add(&quot;mind&quot;);</span>
+<span class="fc" id="L69">        invalidWords.add(&quot;none&quot;);</span>
+<span class="fc" id="L70">        invalidWords.add(&quot;optional&quot;);</span>
+<span class="fc" id="L71">        invalidWords.add(&quot;people&quot;);</span>
+<span class="fc" id="L72">        invalidWords.add(&quot;queen&quot;);</span>
+<span class="fc" id="L73">        invalidWords.add(&quot;rest&quot;);</span>
+<span class="fc" id="L74">        invalidWords.add(&quot;session&quot;);</span>
+<span class="fc" id="L75">        invalidWords.add(&quot;t&quot;);</span>
+<span class="fc" id="L76">        invalidWords.add(&quot;u&quot;);</span>
+<span class="fc" id="L77">        invalidWords.add(&quot;v&quot;);</span>
+<span class="fc" id="L78">        invalidWords.add(&quot;w&quot;);</span>
+<span class="fc" id="L79">        invalidWords.add(&quot;x&quot;);</span>
+<span class="fc" id="L80">        invalidWords.add(&quot;y&quot;);</span>
+<span class="fc" id="L81">        invalidWords.add(&quot;z&quot;);</span>
+
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        for (String invalidWord : invalidWords) {</span>
+<span class="fc" id="L84">            assertFalse(validWords.contains(invalidWord));</span>
+<span class="fc" id="L85">        }</span>
+
+<span class="fc" id="L87">        assertFalse(subject.isValidWord(null));</span>
+<span class="fc" id="L88">        assertFalse(subject.isValidWord(&quot;&quot;));</span>
+<span class="fc" id="L89">        invalidWords.forEach(invalidWord -&gt; assertFalse(subject.isValidWord(invalidWord)));</span>
+<span class="fc" id="L90">        validWords.forEach(validWord -&gt; assertTrue(subject.isValidWord(validWord)));</span>
+
+<span class="fc" id="L92">        assertTrue(subject.hasWordsThatBeginWith(&quot;a&quot;));</span>
+<span class="fc" id="L93">        assertFalse(subject.hasWordsThatBeginWith(&quot;ab&quot;));</span>
+<span class="fc" id="L94">        assertFalse(subject.hasWordsThatBeginWith(&quot;az&quot;));</span>
+<span class="fc" id="L95">        assertTrue(subject.hasWordsThatBeginWith(&quot;ap&quot;));</span>
+<span class="fc" id="L96">        assertTrue(subject.hasWordsThatBeginWith(&quot;ar&quot;));</span>
+<span class="fc" id="L97">        assertTrue(subject.hasWordsThatBeginWith(&quot;art&quot;));</span>
+<span class="fc" id="L98">        assertTrue(subject.hasWordsThatBeginWith(&quot;arti&quot;));</span>
+<span class="fc" id="L99">        assertFalse(subject.hasWordsThatBeginWith(&quot;az&quot;));</span>
+
+<span class="fc" id="L101">        assertTrue(subject.hasWordsThatBeginWith(&quot;b&quot;));</span>
+<span class="fc" id="L102">        assertTrue(subject.hasWordsThatBeginWith(&quot;ba&quot;));</span>
+<span class="fc" id="L103">        assertTrue(subject.hasWordsThatBeginWith(&quot;ban&quot;));</span>
+<span class="fc" id="L104">        assertTrue(subject.hasWordsThatBeginWith(&quot;bana&quot;));</span>
+<span class="fc" id="L105">        assertTrue(subject.hasWordsThatBeginWith(&quot;banan&quot;));</span>
+<span class="fc" id="L106">        assertTrue(subject.hasWordsThatBeginWith(&quot;banana&quot;));</span>
+<span class="fc" id="L107">        assertFalse(subject.hasWordsThatBeginWith(&quot;bb&quot;));</span>
+<span class="fc" id="L108">        assertFalse(subject.hasWordsThatBeginWith(&quot;bz&quot;));</span>
+
+<span class="fc" id="L110">        assertFalse(subject.hasWordsThatBeginWith(&quot;c&quot;));</span>
+<span class="fc" id="L111">        assertFalse(subject.hasWordsThatBeginWith(&quot;d&quot;));</span>
+<span class="fc" id="L112">        assertFalse(subject.hasWordsThatBeginWith(&quot;e&quot;));</span>
+<span class="fc" id="L113">        assertFalse(subject.hasWordsThatBeginWith(&quot;f&quot;));</span>
+<span class="fc" id="L114">        assertFalse(subject.hasWordsThatBeginWith(&quot;g&quot;));</span>
+<span class="fc" id="L115">        assertFalse(subject.hasWordsThatBeginWith(&quot;h&quot;));</span>
+<span class="fc" id="L116">        assertFalse(subject.hasWordsThatBeginWith(&quot;i&quot;));</span>
+<span class="fc" id="L117">        assertFalse(subject.hasWordsThatBeginWith(&quot;j&quot;));</span>
+<span class="fc" id="L118">        assertFalse(subject.hasWordsThatBeginWith(&quot;k&quot;));</span>
+<span class="fc" id="L119">        assertFalse(subject.hasWordsThatBeginWith(&quot;l&quot;));</span>
+<span class="fc" id="L120">        assertFalse(subject.hasWordsThatBeginWith(&quot;m&quot;));</span>
+<span class="fc" id="L121">        assertFalse(subject.hasWordsThatBeginWith(&quot;n&quot;));</span>
+<span class="fc" id="L122">        assertFalse(subject.hasWordsThatBeginWith(&quot;o&quot;));</span>
+<span class="fc" id="L123">        assertFalse(subject.hasWordsThatBeginWith(&quot;p&quot;));</span>
+<span class="fc" id="L124">        assertFalse(subject.hasWordsThatBeginWith(&quot;q&quot;));</span>
+<span class="fc" id="L125">        assertFalse(subject.hasWordsThatBeginWith(&quot;r&quot;));</span>
+<span class="fc" id="L126">        assertFalse(subject.hasWordsThatBeginWith(&quot;s&quot;));</span>
+
+<span class="fc" id="L128">        assertTrue(subject.hasWordsThatBeginWith(&quot;t&quot;));</span>
+<span class="fc" id="L129">        assertTrue(subject.hasWordsThatBeginWith(&quot;th&quot;));</span>
+<span class="fc" id="L130">        assertTrue(subject.hasWordsThatBeginWith(&quot;tha&quot;));</span>
+<span class="fc" id="L131">        assertTrue(subject.hasWordsThatBeginWith(&quot;thi&quot;));</span>
+<span class="fc" id="L132">        assertTrue(subject.hasWordsThatBeginWith(&quot;tho&quot;));</span>
+<span class="fc" id="L133">        assertTrue(subject.hasWordsThatBeginWith(&quot;to&quot;));</span>
+
+<span class="fc" id="L135">        assertFalse(subject.hasWordsThatBeginWith(&quot;u&quot;));</span>
+<span class="fc" id="L136">        assertFalse(subject.hasWordsThatBeginWith(&quot;v&quot;));</span>
+<span class="fc" id="L137">        assertFalse(subject.hasWordsThatBeginWith(&quot;w&quot;));</span>
+<span class="fc" id="L138">        assertFalse(subject.hasWordsThatBeginWith(&quot;x&quot;));</span>
+
+<span class="fc" id="L140">        assertTrue(subject.hasWordsThatBeginWith(&quot;z&quot;));</span>
+<span class="fc" id="L141">        assertTrue(subject.hasWordsThatBeginWith(&quot;ze&quot;));</span>
+<span class="fc" id="L142">        assertTrue(subject.hasWordsThatBeginWith(&quot;zeb&quot;));</span>
+<span class="fc" id="L143">        assertTrue(subject.hasWordsThatBeginWith(&quot;zebr&quot;));</span>
+<span class="fc" id="L144">        assertTrue(subject.hasWordsThatBeginWith(&quot;zebra&quot;));</span>
+<span class="fc" id="L145">        assertTrue(subject.hasWordsThatBeginWith(&quot;zer&quot;));</span>
+<span class="fc" id="L146">        assertTrue(subject.hasWordsThatBeginWith(&quot;zero&quot;));</span>
+<span class="fc" id="L147">        assertTrue(subject.hasWordsThatBeginWith(&quot;zo&quot;));</span>
+<span class="fc" id="L148">        assertFalse(subject.hasWordsThatBeginWith(&quot;zz&quot;));</span>
+<span class="fc" id="L149">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

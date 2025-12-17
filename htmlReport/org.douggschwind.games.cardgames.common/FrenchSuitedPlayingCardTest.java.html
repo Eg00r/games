@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FrenchSuitedPlayingCardTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.cardgames.common</a> &gt; <span class="el_source">FrenchSuitedPlayingCardTest.java</span></div><h1>FrenchSuitedPlayingCardTest.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.cardgames.common;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L13">public class FrenchSuitedPlayingCardTest {</span>
+
+	@Test
+	public void testEquals() {
+<span class="fc" id="L17">		FrenchSuitedPlayingCard card1 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts);</span>
+<span class="fc" id="L18">		FrenchSuitedPlayingCard card2 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts);</span>
+<span class="fc" id="L19">		assertEquals(card1, card2);</span>
+<span class="fc" id="L20">		assertEquals(card2, card1);</span>
+<span class="fc" id="L21">	}</span>
+	
+	@Test
+	public void testNotEquals() {
+<span class="fc" id="L25">		FrenchSuitedPlayingCard card1 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts);</span>
+<span class="fc" id="L26">		FrenchSuitedPlayingCard card2 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs);</span>
+<span class="fc" id="L27">		assertFalse(card1.equals(card2));</span>
+<span class="fc" id="L28">		assertFalse(card2.equals(card1));</span>
+<span class="fc" id="L29">	}</span>
+
+	@Test
+	public void testGetDistinctCardKinds2() {
+<span class="fc" id="L33">		List&lt;FrenchSuitedPlayingCard&gt; dealtHand = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L34">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L35">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L36">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L37">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L38">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L39">		Set&lt;FrenchSuitedPlayingCard.Kind&gt; distinctCardKinds = FrenchSuitedPlayingCard.getDistinctCardKinds(dealtHand);</span>
+<span class="fc" id="L40">		assertEquals(2, distinctCardKinds.size());</span>
+<span class="fc" id="L41">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Three));</span>
+<span class="fc" id="L42">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ten));</span>
+<span class="fc" id="L43">	}</span>
+
+	@Test
+	public void testGetDistinctCardKinds3() {
+<span class="fc" id="L47">		List&lt;FrenchSuitedPlayingCard&gt; dealtHand = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L48">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L49">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L50">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L51">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L52">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L53">		Set&lt;FrenchSuitedPlayingCard.Kind&gt; distinctCardKinds = FrenchSuitedPlayingCard.getDistinctCardKinds(dealtHand);</span>
+<span class="fc" id="L54">		assertEquals(3, distinctCardKinds.size());</span>
+<span class="fc" id="L55">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Three));</span>
+<span class="fc" id="L56">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ten));</span>
+<span class="fc" id="L57">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ace));</span>
+<span class="fc" id="L58">	}</span>
+
+	@Test
+	public void testGetDistinctCardKinds4() {
+<span class="fc" id="L62">		List&lt;FrenchSuitedPlayingCard&gt; dealtHand = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L63">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L64">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L65">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L66">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L67">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L68">		Set&lt;FrenchSuitedPlayingCard.Kind&gt; distinctCardKinds = FrenchSuitedPlayingCard.getDistinctCardKinds(dealtHand);</span>
+<span class="fc" id="L69">		assertEquals(4, distinctCardKinds.size());</span>
+<span class="fc" id="L70">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Two));</span>
+<span class="fc" id="L71">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Three));</span>
+<span class="fc" id="L72">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ten));</span>
+<span class="fc" id="L73">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ace));</span>
+<span class="fc" id="L74">	}</span>
+
+	@Test
+	public void testGetDistinctCardKinds5() {
+<span class="fc" id="L78">		List&lt;FrenchSuitedPlayingCard&gt; dealtHand = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L79">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L80">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L81">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L82">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L83">		dealtHand.add(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Two, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L84">		Set&lt;FrenchSuitedPlayingCard.Kind&gt; distinctCardKinds = FrenchSuitedPlayingCard.getDistinctCardKinds(dealtHand);</span>
+<span class="fc" id="L85">		assertEquals(5, distinctCardKinds.size());</span>
+<span class="fc" id="L86">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Two));</span>
+<span class="fc" id="L87">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Three));</span>
+<span class="fc" id="L88">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ten));</span>
+<span class="fc" id="L89">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Queen));</span>
+<span class="fc" id="L90">		assertTrue(distinctCardKinds.contains(FrenchSuitedPlayingCard.Kind.Ace));</span>
+<span class="fc" id="L91">	}</span>
+
+	@Test
+	public void testBeats() {
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		for (FrenchSuitedPlayingCard.Kind outerKind : FrenchSuitedPlayingCard.Kind.values()) {</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">			for (FrenchSuitedPlayingCard.Kind innerKind : FrenchSuitedPlayingCard.Kind.values()) {</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">				if (outerKind.equals(innerKind)) {</span>
+<span class="fc" id="L98">					assertSame(null, outerKind.hasHigherRank(innerKind));</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">				} else if (outerKind.getRank() &lt; innerKind.getRank()) {</span>
+<span class="fc" id="L100">					assertTrue(outerKind.hasHigherRank(innerKind));</span>
+				} else {
+<span class="fc" id="L102">					assertFalse(outerKind.hasHigherRank(innerKind));</span>
+				}
+			}
+		}
+<span class="fc" id="L106">	}</span>
+	
+	@Test
+	public void testHasHigherRank() {
+<span class="fc" id="L110">		FrenchSuitedPlayingCard card1 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades);</span>
+<span class="fc" id="L111">		FrenchSuitedPlayingCard card2 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Hearts);</span>
+<span class="fc" id="L112">		assertTrue(card2.getKind().hasHigherRank(card1.getKind()));</span>
+<span class="fc" id="L113">		assertFalse(card1.getKind().hasHigherRank(card2.getKind()));</span>
+<span class="fc" id="L114">		assertNull(card1.getKind().hasHigherRank(card1.getKind()));</span>
+<span class="fc" id="L115">		assertNull(card2.getKind().hasHigherRank(card2.getKind()));</span>
+<span class="fc" id="L116">	}</span>
+	
+	@Test
+	public void testHasLowerRank() {
+<span class="fc" id="L120">		FrenchSuitedPlayingCard card1 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Spades);</span>
+<span class="fc" id="L121">		FrenchSuitedPlayingCard card2 = new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Hearts);</span>
+<span class="fc" id="L122">		assertFalse(card1.getKind().hasLowerRank(card2.getKind()));</span>
+<span class="fc" id="L123">		assertTrue(card2.getKind().hasLowerRank(card1.getKind()));</span>
+<span class="fc" id="L124">		assertNull(card1.getKind().hasLowerRank(card1.getKind()));</span>
+<span class="fc" id="L125">		assertNull(card2.getKind().hasLowerRank(card2.getKind()));</span>
+<span class="fc" id="L126">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

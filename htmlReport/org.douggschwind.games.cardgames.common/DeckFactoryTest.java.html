@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DeckFactoryTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.cardgames.common</a> &gt; <span class="el_source">DeckFactoryTest.java</span></div><h1>DeckFactoryTest.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.cardgames.common;
+
+import org.douggschwind.games.common.DeckOfCards;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L13">public class DeckFactoryTest {</span>
+
+	@Test
+	public void testStandardDeck() {
+<span class="fc" id="L17">		DeckOfCards&lt;FrenchSuitedPlayingCard&gt; standardDeck = DeckFactory.createStandardDeck();</span>
+<span class="fc" id="L18">		final int EXPECTED_STANDARD_DECK_SIZE = 52;</span>
+<span class="fc" id="L19">		assertEquals(EXPECTED_STANDARD_DECK_SIZE, standardDeck.size());</span>
+
+<span class="fc bfc" id="L21" title="All 2 branches covered.">		for (int i = 0;i &lt; 3;i++) {</span>
+<span class="fc" id="L22">			boolean executedSpecificCardAssertions = false;</span>
+
+<span class="fc" id="L24">			standardDeck.shuffle();</span>
+<span class="fc" id="L25">			Set&lt;FrenchSuitedPlayingCard&gt; dealtCards = new HashSet&lt;&gt;();</span>
+			try {
+				while (true) {
+<span class="fc" id="L28">					dealtCards.add(standardDeck.dealCard());</span>
+				}
+<span class="fc" id="L30">			} catch (IllegalStateException ignored) {</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">			    for (FrenchSuitedPlayingCard.Suit suit : FrenchSuitedPlayingCard.Suit.values()) {</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">			    	for (FrenchSuitedPlayingCard.Kind kind : FrenchSuitedPlayingCard.Kind.values()) {</span>
+<span class="fc" id="L33">						assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(kind, suit)));</span>
+					}
+				}
+<span class="fc" id="L36">				executedSpecificCardAssertions = true;</span>
+			}
+
+<span class="fc" id="L39">			assertTrue(executedSpecificCardAssertions);</span>
+			// Lets just verify the size of the deck has not changed.
+<span class="fc" id="L41">			assertEquals(EXPECTED_STANDARD_DECK_SIZE, standardDeck.size());</span>
+		}
+<span class="fc" id="L43">	}</span>
+
+	@Test
+	public void testEuchreDeck() {
+<span class="fc" id="L47">		DeckOfCards&lt;FrenchSuitedPlayingCard&gt; euchreDeck = DeckFactory.createEuchreDeck();</span>
+<span class="fc" id="L48">		final int EXPECTED_EUCHRE_DECK_SIZE = 24;</span>
+<span class="fc" id="L49">		assertEquals(EXPECTED_EUCHRE_DECK_SIZE, euchreDeck.size());</span>
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		for (int i = 0;i &lt; 3;i++) {</span>
+<span class="fc" id="L52">			boolean executedSpecificCardAssertions = false;</span>
+
+<span class="fc" id="L54">			euchreDeck.shuffle();</span>
+<span class="fc" id="L55">			Set&lt;FrenchSuitedPlayingCard&gt; dealtCards = new HashSet&lt;&gt;();</span>
+			try {
+<span class="fc" id="L57">				int numCardsDealt = 0;</span>
+				// We will deal all 24 cards in the deck for good measure.
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">				while (numCardsDealt &lt; EXPECTED_EUCHRE_DECK_SIZE) {</span>
+<span class="fc" id="L60">					dealtCards.add(euchreDeck.dealCard());</span>
+				}
+<span class="fc" id="L62">			} catch (IllegalStateException ignored) {</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">				for (FrenchSuitedPlayingCard.Suit suit : FrenchSuitedPlayingCard.Suit.values()) {</span>
+<span class="fc" id="L64">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, suit)));</span>
+<span class="fc" id="L65">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, suit)));</span>
+<span class="fc" id="L66">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, suit)));</span>
+<span class="fc" id="L67">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, suit)));</span>
+<span class="fc" id="L68">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, suit)));</span>
+<span class="fc" id="L69">					assertTrue(dealtCards.contains(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, suit)));</span>
+				}
+<span class="fc" id="L71">				executedSpecificCardAssertions = true;</span>
+<span class="nc" id="L72">			}</span>
+
+<span class="fc" id="L74">			assertTrue(executedSpecificCardAssertions);</span>
+			// Lets just verify the size of the deck has not changed.
+<span class="fc" id="L76">			assertEquals(EXPECTED_EUCHRE_DECK_SIZE, euchreDeck.size());</span>
+		}
+<span class="fc" id="L78">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WesternTestThreePlayers.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.cardgames.poker</a> &gt; <span class="el_source">WesternTestThreePlayers.java</span></div><h1>WesternTestThreePlayers.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.cardgames.poker;
+
+import org.douggschwind.games.cardgames.common.FrenchSuitedPlayingCard;
+import org.douggschwind.games.cardgames.common.Player;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.Set;
+
+/**
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L14">public class WesternTestThreePlayers {</span>
+	
+	private Western underTest;
+	private Player player1, player2, player3;
+
+	@BeforeEach
+	public void initializeWestern() {
+<span class="fc" id="L21">		underTest = new Western();</span>
+<span class="fc" id="L22">		player1 = new Player();</span>
+<span class="fc" id="L23">		player2 = new Player();</span>
+<span class="fc" id="L24">		player3 = new Player();</span>
+<span class="fc" id="L25">		underTest.addPlayer(player1);</span>
+<span class="fc" id="L26">		underTest.addPlayer(player2);</span>
+<span class="fc" id="L27">		underTest.addPlayer(player3);</span>
+<span class="fc" id="L28">	}</span>
+	
+	@Test
+	public void testDetermineWinnersAscendingStrengthHands() {
+		// Player 1 has a ten high straight
+<span class="fc" id="L33">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L34">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L35">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L36">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L37">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+		// Player 2 has a flush
+<span class="fc" id="L40">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L41">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L42">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L43">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L44">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+		// Player 3 has a full house
+<span class="fc" id="L47">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L48">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L49">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L50">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L51">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+		
+		// In this case, player three is the winner with a full house.
+<span class="fc" id="L54">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L55">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L56">		assertTrue(handWinners.contains(player3));</span>
+<span class="fc" id="L57">	}</span>
+	
+	@Test
+	public void testDetermineWinnersDescendingStrengthHands() {
+		// Player 1 has a full house
+<span class="fc" id="L62">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L63">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L64">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L65">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L66">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+		// Player 2 has a flush
+<span class="fc" id="L69">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L70">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L71">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L72">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L73">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+		// Player 3 has a ten high straight
+<span class="fc" id="L76">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L77">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L78">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L79">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L80">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+		
+		// In this case, player one is the winner
+<span class="fc" id="L83">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L84">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L85">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L86">	}</span>
+
+	@Test
+	public void testDetermineWinnersThreeMatchingRoyalFlushHands() {
+<span class="fc" id="L90">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L91">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L92">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L93">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L94">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+<span class="fc" id="L96">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L97">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L98">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L99">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L100">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L102">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L103">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L104">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L105">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L106">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+		// In this case, all three hands match identically, and not one of
+		// them loses to the others.
+<span class="fc" id="L110">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L111">		assertEquals(3, handWinners.size());</span>
+<span class="fc" id="L112">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L113">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L114">		assertTrue(handWinners.contains(player3));</span>
+<span class="fc" id="L115">	}</span>
+
+	@Test
+	public void testDetermineWinnersTwoMatchingRoyalFlushHands() {
+<span class="fc" id="L119">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L120">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L121">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L122">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L123">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+<span class="fc" id="L125">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L126">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L127">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L128">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L129">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L131">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L132">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L133">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L134">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L135">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+		// In this case, player 1 and 2 both have a Royal Flush and they both beat player 3 that simply has an Ace
+		// high flush. Player 1 and 2 are declared the winners.
+<span class="fc" id="L139">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L140">		assertEquals(2, handWinners.size());</span>
+<span class="fc" id="L141">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L142">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L143">	}</span>
+
+	@Test
+	public void testDetermineWinnersThreeMatchingStraightFlushHands() {
+<span class="fc" id="L147">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L148">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L149">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L150">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L151">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+<span class="fc" id="L153">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L154">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L155">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L156">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L157">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L159">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L160">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L161">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L162">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L163">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+		// In this case, all three hands match identically, and not one of
+		// them loses to the others.
+<span class="fc" id="L167">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L168">		assertEquals(3, handWinners.size());</span>
+<span class="fc" id="L169">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L170">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L171">		assertTrue(handWinners.contains(player3));</span>
+<span class="fc" id="L172">	}</span>
+
+	@Test
+	public void testDetermineWinnersTwoMatchingStraightFlushHands() {
+<span class="fc" id="L176">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L177">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L178">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L179">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L180">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+<span class="fc" id="L182">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L183">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L184">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L185">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L186">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L188">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L189">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L190">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L191">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L192">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Queen, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+		// In this case, player 1 and 2 both have a King high straight flush, whereas player 3 has only a Queen
+		// high straight flush. Players 1 and 2 are declared the winners.
+<span class="fc" id="L196">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L197">		assertEquals(2, handWinners.size());</span>
+<span class="fc" id="L198">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L199">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L200">	}</span>
+
+	@Test
+	public void testDetermineWinnersAllFourOfAKindHands() {
+<span class="fc" id="L204">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L205">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L206">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L207">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L208">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+<span class="fc" id="L210">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L211">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L212">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L213">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L214">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L216">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L217">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L218">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L219">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L220">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+		// In this case, player 2 wins since four Tens beats both four Nines and four Eights.
+<span class="fc" id="L223">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L224">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L225">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L226">	}</span>
+
+	@Test
+	public void testDetermineWinnersAllFullHouseHands() {
+<span class="fc" id="L230">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L231">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L232">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L233">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L234">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Spades));</span>
+
+<span class="fc" id="L236">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L237">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L238">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L239">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L240">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.King, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+
+<span class="fc" id="L242">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L243">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L244">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L245">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L246">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Jack, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+
+		// In this case, player 2 wins since Tens over Kings beats Nines over Threes and Eights over Jacks.
+<span class="fc" id="L249">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L250">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L251">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L252">	}</span>
+
+	@Test
+	public void testDetermineWinnersThreeMatchingFlushHands() {
+<span class="fc" id="L256">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L257">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L258">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L259">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L260">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+		
+<span class="fc" id="L262">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L263">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L264">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L265">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L266">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+		
+<span class="fc" id="L268">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L269">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L270">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L271">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L272">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+		
+		// In this case, all three hands match identically, and not one of
+		// them loses to the others.
+<span class="fc" id="L276">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L277">		assertEquals(3, handWinners.size());</span>
+<span class="fc" id="L278">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L279">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L280">		assertTrue(handWinners.contains(player3));</span>
+<span class="fc" id="L281">	}</span>
+	
+	@Test
+	public void testDetermineWinnersThreeVeryCloseFlushHands() {
+<span class="fc" id="L285">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L286">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L287">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L288">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L289">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+		
+<span class="fc" id="L291">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L292">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L293">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L294">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L295">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+		
+<span class="fc" id="L297">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L298">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L299">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L300">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L301">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Spades));</span>
+		
+		// In this case, player two is the winner
+<span class="fc" id="L304">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L305">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L306">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L307">	}</span>
+	
+	@Test
+	public void testDetermineWinnersThreeMatchingHighCardHands() {
+<span class="fc" id="L311">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L312">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L313">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L314">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L315">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+		
+<span class="fc" id="L317">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L318">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L319">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L320">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L321">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+		
+<span class="fc" id="L323">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L324">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L325">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L326">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L327">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+		
+		// In this case, all three hands match identically, and not one of
+		// them loses to the others.
+<span class="fc" id="L331">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L332">		assertEquals(3, handWinners.size());</span>
+<span class="fc" id="L333">		assertTrue(handWinners.contains(player1));</span>
+<span class="fc" id="L334">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L335">		assertTrue(handWinners.contains(player3));</span>
+<span class="fc" id="L336">	}</span>
+	
+	@Test
+	public void testDetermineWinnersThreeVeryCloseHighCardHands() {
+<span class="fc" id="L340">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L341">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L342">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L343">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L344">		player1.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Three, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+		
+<span class="fc" id="L346">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L347">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L348">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+<span class="fc" id="L349">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Eight, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L350">		player2.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Five, FrenchSuitedPlayingCard.Suit.Spades));</span>
+		
+<span class="fc" id="L352">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ace, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L353">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Ten, FrenchSuitedPlayingCard.Suit.Hearts));</span>
+<span class="fc" id="L354">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Nine, FrenchSuitedPlayingCard.Suit.Diamonds));</span>
+<span class="fc" id="L355">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Seven, FrenchSuitedPlayingCard.Suit.Spades));</span>
+<span class="fc" id="L356">		player3.acceptDealtCard(new FrenchSuitedPlayingCard(FrenchSuitedPlayingCard.Kind.Six, FrenchSuitedPlayingCard.Suit.Clubs));</span>
+		
+		// Player two is the winner
+<span class="fc" id="L359">		Set&lt;Player&gt; handWinners = underTest.determineWinners();</span>
+<span class="fc" id="L360">		assertEquals(1, handWinners.size());</span>
+<span class="fc" id="L361">		assertTrue(handWinners.contains(player2));</span>
+<span class="fc" id="L362">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SquareTest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">test (1).exec</a> &gt; <a href="index.source.html" class="el_package">org.douggschwind.games.chess</a> &gt; <span class="el_source">SquareTest.java</span></div><h1>SquareTest.java</h1><pre class="source lang-java linenums">package org.douggschwind.games.chess;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Tests interesting methods of the Square class
+ * @author Doug Gschwind
+ */
+<span class="fc" id="L10">public class SquareTest {</span>
+    @Test
+    public void testEqualsAndHashcode() {
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        for (BoardPosition.Row row : BoardPosition.Row.values()) {</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">            for (BoardPosition.Column column : BoardPosition.Column.values()) {</span>
+<span class="fc" id="L15">                Square underTest = new Square(new BoardPosition(row, column));</span>
+
+<span class="fc bfc" id="L17" title="All 2 branches covered.">                for (BoardPosition.Row innerRow : BoardPosition.Row.values()) {</span>
+<span class="fc bfc" id="L18" title="All 2 branches covered.">                    for (BoardPosition.Column innerColumn : BoardPosition.Column.values()) {</span>
+<span class="fc" id="L19">                        Square comparison = new Square(new BoardPosition(innerRow, innerColumn));</span>
+
+<span class="fc bfc" id="L21" title="All 4 branches covered.">                        if ((row == innerRow) &amp;&amp; (column == innerColumn)) {</span>
+<span class="fc" id="L22">                            assertEquals(underTest, comparison);</span>
+<span class="fc" id="L23">                            assertEquals(underTest.hashCode(), comparison.hashCode());</span>
+                        } else {
+<span class="fc" id="L25">                            assertNotEquals(underTest, comparison);</span>
+                        }
+                    }
+                }
+            }
+        }
+<span class="fc" id="L31">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
